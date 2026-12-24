@@ -2,6 +2,7 @@
 
 [![CI](https://github.com/tahadeab/enterprise-shop/actions/workflows/ci.yml/badge.svg)](https://github.com/tahadeab/enterprise-shop/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/tahadeab/enterprise-shop?style=flat&logo=github)](https://github.com/tahadeab/enterprise-shop/releases/latest)
+[![CodeQL](https://github.com/tahadeab/enterprise-shop/actions/workflows/codeql.yml/badge.svg)](https://github.com/tahadeab/enterprise-shop/actions/workflows/codeql.yml)
 
 [![React](https://img.shields.io/badge/React-61DAFB?style=flat&logo=react&logoColor=black)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
