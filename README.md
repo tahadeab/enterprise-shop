@@ -1,4 +1,4 @@
-# Enterprise Shop ≡ƒ¢Æ
+# Enterprise Shop 🛒
 
 [![CI](https://github.com/tahadeab/enterprise-shop/actions/workflows/ci.yml/badge.svg)](https://github.com/tahadeab/enterprise-shop/actions/workflows/ci.yml)
 
@@ -9,50 +9,50 @@
 [![Stripe](https://img.shields.io/badge/Stripe-635BFF?style=flat&logo=stripe&logoColor=white)](https://stripe.com)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-A **multi-vendor e-commerce platform** with three roles ΓÇö **Buyer**, **Seller** and **Admin** ΓÇö built on React + TypeScript + Vite, with Supabase (PostgreSQL, Auth, Storage, Edge Functions) and Stripe Checkout.
+A **multi-vendor e-commerce platform** with three roles — **Buyer**, **Seller** and **Admin** — built on React + TypeScript + Vite, with Supabase (PostgreSQL, Auth, Storage, Edge Functions) and Stripe Checkout.
 
 ---
 
-## Γ£¿ Features
+## ✨ Features
 
 ### Buyer experience
-- ≡ƒÅá Storefront home, product catalog with search & filters, product details
-- ≡ƒ¢Æ Cart and wishlist
-- ≡ƒÆ│ Checkout with **Stripe Checkout** and payment verification
-- ≡ƒôª Order history and account management
+- 🏠 Storefront home, product catalog with search & filters, product details
+- 🛒 Cart and wishlist
+- 💳 Checkout with **Stripe Checkout** and payment verification
+- 📦 Order history and account management
 
 ### Seller dashboard
-- ≡ƒÅ¬ Seller dashboard to manage products, stock and orders
-- ≡ƒôè Sales overview
+- 🏪 Seller dashboard to manage products, stock and orders
+- 📊 Sales overview
 
 ### Admin dashboard
-- ≡ƒ¢í∩╕Å Platform administration: users, roles, products and orders
+- 🛡️ Platform administration: users, roles, products and orders
 
 ### Platform
-- ≡ƒöÉ Authentication: email/password + Google SSO (Supabase Auth)
-- ≡ƒæÑ Role-based access control (Buyer / Seller / Admin) with route guards
-- ≡ƒùä∩╕Å PostgreSQL schema with **Row Level Security (RLS)** on every table
-- ≡ƒû╝∩╕Å Product images in Supabase Storage
-- ΓÜí Supabase Edge Functions for Stripe: `create_stripe_checkout` and `verify_stripe_payment`
-- ≡ƒô▒ Responsive UI with shadcn/ui + Tailwind CSS
+- 🔐 Authentication: email/password + Google SSO (Supabase Auth)
+- 👥 Role-based access control (Buyer / Seller / Admin) with route guards
+- 🗄️ PostgreSQL schema with **Row Level Security (RLS)** on every table
+- 🖼️ Product images in Supabase Storage
+- ⚡ Supabase Edge Functions for Stripe: `create_stripe_checkout` and `verify_stripe_payment`
+- 📱 Responsive UI with shadcn/ui + Tailwind CSS
 
 ---
 
-## ≡ƒ¢á∩╕Å Tech Stack
+## 🛠️ Tech Stack
 
 | Layer | Technology |
 |---|---|
-| Frontend | React 18 ┬╖ TypeScript ┬╖ Vite |
-| UI | Tailwind CSS ┬╖ shadcn/ui (Radix UI) ┬╖ Lucide icons |
+| Frontend | React 18 · TypeScript · Vite |
+| UI | Tailwind CSS · shadcn/ui (Radix UI) · Lucide icons |
 | Routing | React Router v6 |
 | State | React Context (`AuthContext`, `CartContext`) |
-| Backend | Supabase ΓÇö PostgreSQL, Auth, Storage, Edge Functions (Deno) |
+| Backend | Supabase — PostgreSQL, Auth, Storage, Edge Functions (Deno) |
 | Payments | Stripe Checkout + webhook-free verification function |
-| Linting | Biome ┬╖ tsgo |
+| Linting | Biome · tsgo |
 
 ---
 
-## ≡ƒùä∩╕Å Database Schema
+## 🗄️ Database Schema
 
 Supabase migration: `supabase/migrations/01_create_initial_schema.sql`
 
@@ -71,28 +71,28 @@ All tables are protected with Row Level Security policies.
 
 ---
 
-## ≡ƒôü Project Structure
+## 📁 Project Structure
 
 ```
-Γö£ΓöÇΓöÇ src/
-Γöé   Γö£ΓöÇΓöÇ pages/            # Home, Products, ProductDetail, Cart, Checkout,
-Γöé   Γöé                     # Orders, Wishlist, Account, SellerDashboard,
-Γöé   Γöé                     # AdminDashboard, Login, PaymentSuccess, ...
-Γöé   Γö£ΓöÇΓöÇ components/       # auth, product, common, ui/*
-Γöé   Γö£ΓöÇΓöÇ contexts/         # AuthContext, CartContext
-Γöé   ΓööΓöÇΓöÇ db/               # supabase client & data API
-Γö£ΓöÇΓöÇ supabase/
-Γöé   Γö£ΓöÇΓöÇ migrations/       # 01_create_initial_schema.sql
-Γöé   ΓööΓöÇΓöÇ functions/        # create_stripe_checkout, verify_stripe_payment
-Γö£ΓöÇΓöÇ docs/
-Γö£ΓöÇΓöÇ SETUP.md              # detailed setup guide
-Γö£ΓöÇΓöÇ STRIPE_SETUP.md       # Stripe configuration
-ΓööΓöÇΓöÇ PROJECT_SUMMARY.md    # architecture overview
+├── src/
+│   ├── pages/            # Home, Products, ProductDetail, Cart, Checkout,
+│   │                     # Orders, Wishlist, Account, SellerDashboard,
+│   │                     # AdminDashboard, Login, PaymentSuccess, ...
+│   ├── components/       # auth, product, common, ui/*
+│   ├── contexts/         # AuthContext, CartContext
+│   └── db/               # supabase client & data API
+├── supabase/
+│   ├── migrations/       # 01_create_initial_schema.sql
+│   └── functions/        # create_stripe_checkout, verify_stripe_payment
+├── docs/
+├── SETUP.md              # detailed setup guide
+├── STRIPE_SETUP.md       # Stripe configuration
+└── PROJECT_SUMMARY.md    # architecture overview
 ```
 
 ---
 
-## ≡ƒÜÇ Getting Started
+## 🚀 Getting Started
 
 ### Prerequisites
 - Node.js 18+ and pnpm
@@ -146,7 +146,7 @@ pnpm lint
 
 ---
 
-## ≡ƒöÆ Security
+## 🔒 Security
 
 - Row Level Security enabled on all tables
 - Role-based route guards (`RequireAuth`) for Buyer / Seller / Admin areas
@@ -155,8 +155,8 @@ pnpm lint
 
 ---
 
-## ≡ƒôä License
+## 📄 License
 
-MIT ΓÇö see [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE).
 
-**Author:** Taha Dhiab ┬╖ [github.com/tahadeab-ai](https://github.com/tahadeab-ai)
+**Author:** Taha Dhiab · [github.com/tahadeab-ai](https://github.com/tahadeab-ai)
