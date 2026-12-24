@@ -1,92 +1,160 @@
+# Enterprise Shop 🛒
 
+[![React](https://img.shields.io/badge/React-61DAFB?style=flat&logo=react&logoColor=black)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat&logo=vite&logoColor=white)](https://vite.dev)
+[![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?style=flat&logo=supabase&logoColor=white)](https://supabase.com)
+[![Stripe](https://img.shields.io/badge/Stripe-635BFF?style=flat&logo=stripe&logoColor=white)](https://stripe.com)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
+A **multi-vendor e-commerce platform** with three roles — **Buyer**, **Seller** and **Admin** — built on React + TypeScript + Vite, with Supabase (PostgreSQL, Auth, Storage, Edge Functions) and Stripe Checkout.
 
+---
 
-## Project Info
+## ✨ Features
 
-## Project Directory
+### Buyer experience
+- 🏠 Storefront home, product catalog with search & filters, product details
+- 🛒 Cart and wishlist
+- 💳 Checkout with **Stripe Checkout** and payment verification
+- 📦 Order history and account management
 
-```
-├── README.md # Documentation
-├── components.json # Component library configuration
-├── eslint.config.js # ESLint configuration
-├── index.html # Entry file
-├── package.json # Package management
-├── postcss.config.js # PostCSS configuration
-├── public # Static resources directory
-│   ├── favicon.png # Icon
-│   └── images # Image resources
-├── src # Source code directory
-│   ├── App.tsx # Entry file
-│   ├── components # Components directory
-│   ├── context # Context directory
-│   ├── db # Database configuration directory
-│   ├── hooks # Common hooks directory
-│   ├── index.css # Global styles
-│   ├── layout # Layout directory
-│   ├── lib # Utility library directory
-│   ├── main.tsx # Entry file
-│   ├── routes.tsx # Routing configuration
-│   ├── pages # Pages directory
-│   ├── services # Database interaction directory
-│   ├── types # Type definitions directory
-├── tsconfig.app.json # TypeScript frontend configuration file
-├── tsconfig.json # TypeScript configuration file
-├── tsconfig.node.json # TypeScript Node.js configuration file
-└── vite.config.ts # Vite configuration file
-```
+### Seller dashboard
+- 🏪 Seller dashboard to manage products, stock and orders
+- 📊 Sales overview
 
-## Tech Stack
+### Admin dashboard
+- 🛡️ Platform administration: users, roles, products and orders
 
-Vite, TypeScript, React, Supabase
+### Platform
+- 🔐 Authentication: email/password + Google SSO (Supabase Auth)
+- 👥 Role-based access control (Buyer / Seller / Admin) with route guards
+- 🗄️ PostgreSQL schema with **Row Level Security (RLS)** on every table
+- 🖼️ Product images in Supabase Storage
+- ⚡ Supabase Edge Functions for Stripe: `create_stripe_checkout` and `verify_stripe_payment`
+- 📱 Responsive UI with shadcn/ui + Tailwind CSS
 
-## Development Guidelines
+---
 
-### How to edit code locally?
+## 🛠️ Tech Stack
 
-You can choose [VSCode](https://code.visualstudio.com/Download) or any IDE you prefer. The only requirement is to have Node.js and npm installed.
+| Layer | Technology |
+|---|---|
+| Frontend | React 18 · TypeScript · Vite |
+| UI | Tailwind CSS · shadcn/ui (Radix UI) · Lucide icons |
+| Routing | React Router v6 |
+| State | React Context (`AuthContext`, `CartContext`) |
+| Backend | Supabase — PostgreSQL, Auth, Storage, Edge Functions (Deno) |
+| Payments | Stripe Checkout + webhook-free verification function |
+| Linting | Biome · tsgo |
 
-### Environment Requirements
+---
 
-```
-# Node.js ≥ 20
-# npm ≥ 10
-Example:
-# node -v   # v20.18.3
-# npm -v    # 10.8.2
-```
+## 🗄️ Database Schema
 
-### Installing Node.js on Windows
+Supabase migration: `supabase/migrations/01_create_initial_schema.sql`
 
-```
-# Step 1: Visit the Node.js official website: https://nodejs.org/, click download. The website will automatically suggest a suitable version (32-bit or 64-bit) for your system.
-# Step 2: Run the installer: Double-click the downloaded installer to run it.
-# Step 3: Complete the installation: Follow the installation wizard to complete the process.
-# Step 4: Verify installation: Open Command Prompt (cmd) or your IDE terminal, and type `node -v` and `npm -v` to check if Node.js and npm are installed correctly.
-```
+| Table | Purpose |
+|---|---|
+| `profiles` | User profiles and role management |
+| `categories` | Product categories |
+| `products` | Product catalog |
+| `orders` | Customer orders |
+| `order_items` | Line items per order |
+| `reviews` | Product reviews |
+| `addresses` | Shipping addresses |
+| `wishlists` | Saved products |
 
-### Installing Node.js on macOS
+All tables are protected with Row Level Security policies.
 
-```
-# Step 1: Using Homebrew (Recommended method): Open Terminal. Type the command `brew install node` and press Enter. If Homebrew is not installed, you need to install it first by running the following command in Terminal:
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-Alternatively, use the official installer: Visit the Node.js official website. Download the macOS .pkg installer. Open the downloaded .pkg file and follow the prompts to complete the installation.
-# Step 2: Verify installation: Open Command Prompt (cmd) or your IDE terminal, and type `node -v` and `npm -v` to check if Node.js and npm are installed correctly.
-```
+---
 
-### After installation, follow these steps:
+## 📁 Project Structure
 
 ```
-# Step 1: Download the code package
-# Step 2: Extract the code package
-# Step 3: Open the code package with your IDE and navigate into the code directory
-# Step 4: In the IDE terminal, run the command to install dependencies: npm i
-# Step 5: In the IDE terminal, run the command to start the development server: npm run dev -- --host 127.0.0.1
-# Step 6: if step 5 failed, try this command to start the development server: npx vite --host 127.0.0.1
+├── src/
+│   ├── pages/            # Home, Products, ProductDetail, Cart, Checkout,
+│   │                     # Orders, Wishlist, Account, SellerDashboard,
+│   │                     # AdminDashboard, Login, PaymentSuccess, ...
+│   ├── components/       # auth, product, common, ui/*
+│   ├── contexts/         # AuthContext, CartContext
+│   └── db/               # supabase client & data API
+├── supabase/
+│   ├── migrations/       # 01_create_initial_schema.sql
+│   └── functions/        # create_stripe_checkout, verify_stripe_payment
+├── docs/
+├── SETUP.md              # detailed setup guide
+├── STRIPE_SETUP.md       # Stripe configuration
+└── PROJECT_SUMMARY.md    # architecture overview
 ```
 
-### How to develop backend services?
+---
 
-Configure environment variables and install relevant dependencies.If you need to use a database, please use the official version of Supabase.
+## 🚀 Getting Started
 
+### Prerequisites
+- Node.js 18+ and pnpm
+- A Supabase project
+- A Stripe account
 
+### 1) Clone & install
+
+```bash
+git clone https://github.com/tahadeab/enterprise-shop.git
+cd enterprise-shop
+pnpm install
+```
+
+### 2) Environment variables
+
+Create a `.env` file in the project root:
+
+```env
+VITE_SUPABASE_URL=https://YOUR-PROJECT.supabase.co
+VITE_SUPABASE_ANON_KEY=YOUR_SUPABASE_ANON_KEY
+```
+
+### 3) Database
+
+Run `supabase/migrations/01_create_initial_schema.sql` in the Supabase SQL editor (or with the Supabase CLI):
+
+```bash
+supabase db push
+```
+
+### 4) Edge Functions & Stripe
+
+Deploy the two functions and set their secrets:
+
+```bash
+supabase functions deploy create_stripe_checkout
+supabase functions deploy verify_stripe_payment
+supabase secrets set STRIPE_SECRET_KEY=sk_...
+```
+
+See [STRIPE_SETUP.md](STRIPE_SETUP.md) and [SETUP.md](SETUP.md) for the full walkthrough.
+
+### 5) Run
+
+```bash
+pnpm dev      # http://localhost:5173
+pnpm build    # production build
+pnpm lint
+```
+
+---
+
+## 🔒 Security
+
+- Row Level Security enabled on all tables
+- Role-based route guards (`RequireAuth`) for Buyer / Seller / Admin areas
+- Service-role and Stripe secret keys only inside Edge Functions
+- Anonymous Supabase key only in the frontend
+
+---
+
+## 📄 License
+
+MIT — see [LICENSE](LICENSE).
+
+**Author:** Taha Dhiab · [github.com/tahadeab-ai](https://github.com/tahadeab-ai)
